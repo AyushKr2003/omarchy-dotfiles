@@ -4,6 +4,20 @@
 -- follows bar.id in shell.json; switch with omarchy-bar-switch).
 local bar = o.active_bar and o.active_bar() or "default"
 
+if bar == "default" then
+  -- Seamless splits, like tmux panes: neighbouring windows share one border.
+  -- Each border draws outside its window, so a gap of minus half the border
+  -- puts two neighbours' borders on the same pixels. Needs an even border
+  -- size until Hyprland has fractional gaps (hyprwm/Hyprland#16986).
+  hl.config({
+    general = {
+      border_size = 2,
+      gaps_in = -1,
+      gaps_out = 0,
+    },
+  })
+end
+
 -- Omacale's look'n'feel (jelly window animations, gaps, shadow, ...), loaded
 -- first so the tweaks below still win. pcall keeps Hyprland starting without it.
 if bar == "omacale" then

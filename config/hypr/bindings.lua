@@ -51,9 +51,24 @@ o.rebind("SUPER + SHIFT + W", "WhatsApp Web", "zapfast")
 
 -- ── 3. File Managers ────────────────────────────────────────────────────────
 
-o.bind("SUPER + E", "Nautilus File Manager", { omarchy = "nautilus" })
+-- Folio in the grid with its sidebar, at the size the ^folio$ rule below gives.
+-- --view/--sidebar come from the local-build fork; if an update replaces it
+-- with a Folio that doesn't know them (or Folio is gone), it falls back to
+-- Omarchy's own file manager launcher. Checked in the binary, not by running
+-- it: an older Folio takes an unknown option for a path and opens a window.
+o.rebind("SUPER + E", "Files (grid)",
+  [[f=$(command -v folio) && grep -qaF -- --no-sidebar "$f" && exec uwsm-app -- folio --view grid --sidebar || exec omarchy-launch-files]])
 o.bind("SUPER + ALT + E", "File manager (cwd)", { omarchy = "nautilus-cwd" })
-o.rebind("SUPER + SHIFT + E", "Flea", { launch = "flea" })
+-- Folio yazi-style: panels, no sidebar, at the floating-window size. Run
+-- directly (exec, keeping the process), not through uwsm-app, so these launch
+-- rules (matched by the process) win over the ^folio$ rule's size. The same
+-- fallback as SUPER + E: a Folio without --view/--sidebar opens plain, still
+-- small and floating; no Folio at all, Omarchy's own launcher.
+o.rebind("SUPER + SHIFT + E", "Files (panels)",
+  hl.dsp.exec_cmd(
+    [[f=$(command -v folio) || exec omarchy-launch-files; grep -qaF -- --no-sidebar "$f" && exec folio --view panels --no-sidebar; exec folio]],
+    { float = true, size = "875 600", center = true }))
+-- o.rebind("SUPER + SHIFT + E", "Flea", { launch = "flea" })
 -- o.bind("SUPER + SHIFT + E", "Flea", { launch = "strata" })
 
 -- ── 4. Window Management & Workspaces ───────────────────────────────────────

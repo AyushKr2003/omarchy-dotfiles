@@ -175,7 +175,6 @@ omarchy-pkg-add "${PACMAN_PACKAGES[@]}"
 gum style --foreground 2 "==> Installing AUR packages"
 
 AUR_PACKAGES=(
-  flea-bin        # keyboard-first file manager for Omarchy (Quickshell UI + Rust backend)
   zapfast-bin     # Rust based whatsapp clinet for omarchy
   # Add more aur packages here as you grow this repo.
 )
