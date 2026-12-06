@@ -1,0 +1,9 @@
+[repository]
+name = "hyprsmoke"
+authors = ["AyushKr2003"]
+
+[hyprsmoke]
+description = "Cursor that is only a trail of glowing smoke"
+authors = ["AyushKr2003"]
+output = "build/hyprsmoke.so"
+build = ["cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release", "cmake --build build"]

@@ -1,7 +1,6 @@
 -- Extra autostart processes.
 -- o.launch_on_start("my-service")
 
--- o.launch_on_start("hyprpm reload")
 
 -- BEGIN CURSOR CONFIG
 -- "Bibata-Material-Omarchy" and "Volantes-Omarchy" follow the theme accent
