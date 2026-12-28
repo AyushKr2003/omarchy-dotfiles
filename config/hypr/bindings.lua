@@ -262,7 +262,6 @@ function o.active_bar()
 end
 
 o.bind("SUPER + SHIFT + CTRL + B", "Pick bar (Omacale / Hanko / Meander / Omarchy)", "omarchy-launch-floating-terminal-with-presentation omarchy-bar-switch pick")
-o.bind("SUPER + SHIFT + CTRL + C", "Pick cursor and size (Bibata / Volantes)", "omarchy-launch-floating-terminal-with-presentation omarchy-cursor-switch pick")
 
 local bar = o.active_bar()
 

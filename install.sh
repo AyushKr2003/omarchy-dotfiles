@@ -156,8 +156,6 @@ PACMAN_PACKAGES=(
   socat           # fievel-notify listens on Hyprland's event socket
   inotify-tools   # rsw (fish) watches for file changes
   libwebp-utils   # cwebp for omarchy-webp-convert
-  librsvg         # omarchy-cursor-material renders Bibata SVGs
-  xorg-xcursorgen # omarchy-cursor-material builds the X11 cursor set
   adw-gtk-theme   # adw-gtk3: libadwaita look and colours for GTK 3 (omarchy-gtk-theme)
   qt6-imageformats # quickshell webP image support
   python-curl_cffi # for manga quickshell plugin backend
@@ -247,23 +245,6 @@ else
 fi
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION: icon install
-# ════════════════════════════════════════════════════════════════════════
-
-gum style --foreground 2 "==> Installing icon pack"
-
-ICON_TAR="$DOTFILES_ROOT/icon_pack.tar.gz"
-DEST_ICONS="$HOME/.local/share/icons"
-
-if [[ -f "$ICON_TAR" ]]; then
-  mkdir -p "$DEST_ICONS"
-  tar -xzf "$ICON_TAR" -C "$DEST_ICONS"
-  echo "    Extracted icon pack to $DEST_ICONS"
-else
-  echo "    icon_pack.tar.gz not found, skipping icon install."
-fi
-
-# ════════════════════════════════════════════════════════════════════════
 # SECTION: copy .config/ (symlink everything directly based on json)
 # ════════════════════════════════════════════════════════════════════════
 
@@ -349,54 +330,6 @@ else
     find "$DEST_LOCAL/bin" -maxdepth 1 -type f -exec chmod +x {} \; 2>/dev/null || true
   fi
 fi
-
-# ════════════════════════════════════════════════════════════════════════
-# SECTION: Material Bibata cursor (follows the theme accent)
-# ════════════════════════════════════════════════════════════════════════
-# omarchy-cursor-material rebuilds Bibata-Material-Omarchy from the Bibata
-# SVG source on every theme change (hooks/theme-set.d/40-cursor-material).
-# Pinned to the commit Ryoku builds from. Select it via cursor_theme in
-# hypr/autostart.lua. Runs after .local/ so the tool is on PATH.
-
-gum style --foreground 2 "==> Installing Material Bibata cursor"
-
-BIBATA_COMMIT="f4ccfe8abb63fddc7b3ce51a866fd8378395cb3d"
-BIBATA_SRC="$HOME/.local/share/omarchy-cursor-material/bibata"
-
-if [[ $(git -C "$BIBATA_SRC" rev-parse HEAD 2>/dev/null) == "$BIBATA_COMMIT" ]]; then
-  echo "    Bibata source already at pinned commit, skipping clone."
-else
-  rm -rf "$BIBATA_SRC"
-  git clone -q https://github.com/rtgiskard/bibata_cursor.git "$BIBATA_SRC"
-  git -C "$BIBATA_SRC" checkout -q "$BIBATA_COMMIT"
-fi
-
-"$HOME/.local/bin/omarchy-cursor-material" --force --full
-echo "    Built Bibata-Material-Omarchy in the current theme accent."
-
-# ════════════════════════════════════════════════════════════════════════
-# SECTION: Volantes cursor (follows the theme accent)
-# ════════════════════════════════════════════════════════════════════════
-# omarchy-cursor-volantes rebuilds Volantes-Omarchy from the Volantes SVG
-# source (rendered with rsvg-convert, no Inkscape) on every theme change while
-# it is selected (hooks/theme-set.d/41-cursor-volantes). Switch between it and
-# Bibata with omarchy-cursor-switch (SUPER+SHIFT+CTRL+C).
-
-gum style --foreground 2 "==> Installing Volantes cursor"
-
-VOLANTES_COMMIT="b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01"
-VOLANTES_SRC="$HOME/.local/share/omarchy-cursor-volantes/volantes"
-
-if [[ $(git -C "$VOLANTES_SRC" rev-parse HEAD 2>/dev/null) == "$VOLANTES_COMMIT" ]]; then
-  echo "    Volantes source already at pinned commit, skipping clone."
-else
-  rm -rf "$VOLANTES_SRC"
-  git clone -q https://github.com/varlesh/volantes-cursors.git "$VOLANTES_SRC"
-  git -C "$VOLANTES_SRC" checkout -q "$VOLANTES_COMMIT"
-fi
-
-"$HOME/.local/bin/omarchy-cursor-volantes" --force --full
-echo "    Built Volantes-Omarchy in the current theme accent."
 
 # ════════════════════════════════════════════════════════════════════════
 # SECTION: GTK colours (follow the theme)
