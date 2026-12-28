@@ -9,7 +9,6 @@ dist/
 *.egg-info/
 # makepkg build artifacts
 src/
-!projects/hyprsmoke/src/
 pkg/
 *.pkg.tar.*
 *.log

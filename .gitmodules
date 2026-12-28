@@ -13,3 +13,6 @@
 [submodule "shell/meander"]
 	path = shell/meander
 	url = https://github.com/AyushKr2003/meander.git
+[submodule "projects/hyprsmoke"]
+	path = projects/hyprsmoke
+	url = https://github.com/AyushKr2003/hyprsmoke.git
