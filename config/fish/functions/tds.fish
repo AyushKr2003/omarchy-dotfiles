@@ -11,6 +11,14 @@ function tds
         return 1
     end
 
+    set -l missing
+    command -q hunk; or set -a missing hunk
+    command -q opencode; or set -a missing opencode
+    if test (count $missing) -gt 0
+        echo "tds needs $missing. Install Hunk from Install > CLI > Hunk and OpenCode from Install > AI > CLI > OpenCode."
+        return 1
+    end
+
     set -l current_dir (pwd)
     set -l editor_pane $TMUX_PANE
 

@@ -18,7 +18,7 @@ function hdl
     set -l editor_pane $HERDR_PANE_ID
 
     # Name the current tab after the base directory name
-    herdr tab rename $HERDR_TAB_ID (basename $current_dir) >/dev/null
+    _herdr_tab_rename (basename $current_dir)
 
     # Split tab vertically - top 85%, bottom 15%
     _herdr_split $editor_pane down 0.85 $current_dir >/dev/null

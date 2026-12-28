@@ -1,7 +1,7 @@
 # Create a multi-pane swarm layout with the same command started in each pane (great for AI)
 # Usage: hsl <pane_count> <command>
 function hsl
-    if test -z "$argv[1]" -o -z "$argv[2]"
+    if not string match -qr '^[1-9][0-9]*$' -- "$argv[1]"; or test -z "$argv[2]"
         echo "Usage: hsl <pane_count> <command>"
         return 1
     end
@@ -11,12 +11,16 @@ function hsl
     end
 
     set -l count $argv[1]
+    # One argument is a ready command line; several are escaped and joined
     set -l cmd $argv[2]
+    if test (count $argv) -gt 2
+        set cmd (string escape -- $argv[2..] | string join ' ')
+    end
     set -l current_dir (pwd)
     set -l columns
     set -l panes
 
-    herdr tab rename $HERDR_TAB_ID (basename $current_dir) >/dev/null
+    _herdr_tab_rename (basename $current_dir)
 
     # Tile into a grid: ceil(sqrt(count)) columns, rows spread across them
     set -l cols 1

@@ -10,11 +10,19 @@ function hds
         return 1
     end
 
+    set -l missing
+    command -q hunk; or set -a missing hunk
+    command -q opencode; or set -a missing opencode
+    if test (count $missing) -gt 0
+        echo "hds needs $missing. Install Hunk from Install > CLI > Hunk and OpenCode from Install > AI > CLI > OpenCode."
+        return 1
+    end
+
     set -l current_dir (pwd)
 
     set -l editor_pane $HERDR_PANE_ID
 
-    herdr tab rename $HERDR_TAB_ID (basename $current_dir) >/dev/null
+    _herdr_tab_rename (basename $current_dir)
 
     set -l terminal_pane (_herdr_split $editor_pane down 0.5 $current_dir)
     set -l diff_pane (_herdr_split $editor_pane right 0.5 $current_dir)
