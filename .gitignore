@@ -9,6 +9,7 @@ dist/
 *.egg-info/
 # makepkg build artifacts
 src/
+!projects/hyprsmoke/src/
 pkg/
 *.pkg.tar.*
 *.log
@@ -65,7 +66,13 @@ shell/dhrrusharma_shell
 shell/Vitreus/
 shell/pleamar/
 shell/serpantinum/
+shell/caelestia_fork_vacuited/
+shell/glyph-rice/
 config/omarchy/plugins/hyprdrive-omarchy/
 
 config/omarchy/hooks/theme-set.d/50-hanko-kaze
 config/omarchy/hooks/theme-set.d/51-hanko-tools
+
+
+*.epub
+osint

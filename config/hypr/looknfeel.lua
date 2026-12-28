@@ -155,6 +155,46 @@ if hl.get_config("plugin:hyprsmoke:enabled") ~= nil then
         enabled = true,       -- false = off (normal pointer comes back)
         hide_cursor = true,   -- false = keep the normal pointer and add smoke behind it
 
+        -- pointer style:
+        --   "smoke"    glowing fluid smoke (settings below)
+        --   "electric" a lightning bolt crackling along the path, forks, and a spark at the pointer
+        --   "plasma"   a plasma-globe energy ball with a streaming energy tail and orbiting sparks
+        -- Cycle live: hyprctl eval 'hl.plugin.hyprsmoke.cycle_style()'
+        style = "smoke",
+        -- The head at the pointer follows one rule in every style (smoke, electric, plasma):
+        -- full while moving; when the mouse stops it holds ~0.1 s and eases out.
+        idle = false,         -- true = instead it eases down to a resting glow and stays lit
+        idle_timeout = 0,     -- with idle on: ms it stays lit after the mouse stops, then eases out (0 = stays)
+        idle_fps = 60,        -- how often a resting electric spark / plasma orb moves (1 - 240); lower = lighter
+
+        electric = {
+          fade = 0.35,        -- seconds of lightning trail (0.05 - 5)
+          width = 3.0,        -- bolt core width at the pointer (it tapers along the bolt), px (0.3 - 10)
+          head = 9,           -- spark radius at the pointer, px (0 - 40)
+          glow = 1.0,         -- halo around the bolt (0 - 4)
+          chaos = 1.0,        -- how jagged (0 = straight, 0 - 3)
+          branches = 1.0,     -- how many forks (0 - 2)
+          arcs = 1.0,         -- length of the arcs out of the pointer (0 - 4)
+          flicker = 14,       -- strokes per second (1 - 120): each flash is a leader, a bright return stroke
+                              -- and 2-4 dimmer re-strikes of the same channel, like real lightning
+          sparks = 1.0,       -- sparks thrown off the pointer, more when moving fast (0 - 4)
+          drift = 1.0,        -- how much the fading trail drifts and curls (0 - 5)
+        },
+
+        plasma = {
+          fade = 0.6,         -- seconds of energy tail (0.05 - 5)
+          size = 12,          -- orb radius, px (2 - 60)
+          trail = "stylus",   -- "stylus": a crisp stroke tapering to a point, like a pen / laser pointer
+                              -- "energy": a drifting, smoky energy tail
+          tail = 5,           -- energy trail radius, px (0 - 40); the stylus stroke always starts at the orb's size
+          thinning = 0.35,    -- stylus: faster strokes get thinner, like pen pressure (0 = even width, 0 - 1)
+          streamline = 0.4,   -- stylus: smoothing of the line (0 = raw mouse path, 0 - 0.9)
+          glow = 1.0,         -- halo around the orb and tail (0 - 4)
+          swirl = 1.0,        -- how fast the plasma turns (0 - 5); speeds up while moving
+          wisps = 1.0,        -- wisps of energy shed by the orb (0 - 4)
+          drift = 1.0,        -- how much the tail swirls and drifts, like smoke (0 - 5)
+        },
+
         -- colour
         color = "0x00000000", -- "0x00000000" = theme accent; or "#ff5533", "rgb(255, 85, 51)"
 
