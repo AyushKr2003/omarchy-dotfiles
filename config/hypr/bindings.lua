@@ -64,10 +64,7 @@ o.bind("SUPER + ALT + E", "File manager (cwd)", { omarchy = "nautilus-cwd" })
 -- rules (matched by the process) win over the ^folio$ rule's size. The same
 -- fallback as SUPER + E: a Folio without --view/--sidebar opens plain, still
 -- small and floating; no Folio at all, Omarchy's own launcher.
-o.rebind("SUPER + SHIFT + E", "Files (panels)",
-  hl.dsp.exec_cmd(
-    [[f=$(command -v folio) || exec omarchy-launch-files; grep -qaF -- --no-sidebar "$f" && exec folio --view panels --no-sidebar; exec folio]],
-    { float = true, size = "875 600", center = true }))
+o.rebind("SUPER + SHIFT + E", "Files (panels)", "flea")
 -- o.rebind("SUPER + SHIFT + E", "Flea", { launch = "flea" })
 -- o.bind("SUPER + SHIFT + E", "Flea", { launch = "strata" })
 
@@ -275,7 +272,7 @@ if bar == "hanko" then
 elseif bar == "omacale" then
   -- Drawers
   o.bind("SUPER + CTRL + 0", "Omacale bar focus", "omarchy-shell omacale barFocus")
-  o.bind("SUPER + D", "Omacale dashboard", "omarchy-shell omacale dashboard")
+  o.rebind("SUPER + D", "Omacale dashboard", "omarchy-shell omacale dashboard")
   o.bind("SUPER + N", "Omacale notifications sidebar", "omarchy-shell omacale sidebar")
   o.bind("SUPER + U", "Omacale quick toggles", "omarchy-shell omacale utilities")
   -- o.bind("SUPER + SHIFT + ESCAPE", "Omacale session menu", "omarchy-shell omacale session")
@@ -294,9 +291,9 @@ elseif bar == "omacale" then
   o.rebind("SUPER + ALT + SPACE", "Omacale menu", "omarchy-shell omacale menu")
   o.rebind("SUPER + ESCAPE", "Omacale session menu", "omarchy-shell omacale session")                  -- was: System menu
   o.rebind("SUPER + CTRL + SPACE", "Omacale wallpaper picker", "omarchy-shell omacale wallpapers")     -- was: Background switcher
-  o.rebind("SUPER + CTRL + SPACE", "Omacale wallpaper picker", "omarchy-shell shell toggle folio.deck wallpaper")     -- was: Background switcher
+  -- o.rebind("SUPER + CTRL + SPACE", "Omacale wallpaper picker", "omarchy-shell shell toggle folio.deck wallpaper")     -- was: Background switcher
   o.rebind("SUPER + SHIFT + CTRL + SPACE", "Omacale theme picker", "omarchy-shell omacale themes")     -- was: Theme menu
-  o.rebind("SUPER + SHIFT + CTRL + SPACE", "Omacale theme picker", "omarchy-shell shell toggle folio.deck themes")     -- was: Theme menu
+  -- o.rebind("SUPER + SHIFT + CTRL + SPACE", "Omacale theme picker", "omarchy-shell shell toggle folio.deck themes")     -- was: Theme menu
   -- o.rebind("SUPER + TAB", "Omacale workspace overview", "omarchy-shell omacale overview")              -- was: Next workspace
 
 elseif bar == "meander" then
